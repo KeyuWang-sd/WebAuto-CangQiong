@@ -1,0 +1,23 @@
+  base_url:
+    - localhost : http://localhost:8081/#/login
+
+  test_data:
+      - username: Zhao
+        password: 123456
+        msg: 账号不存在
+        code: 0
+
+      - username: wang
+        password: 123456
+        msg: 账号不存在
+        code: 0
+
+      - username: li
+        password: 123456
+        msg: 账号不存在
+        code: 0
+
+      - username : admin
+        password : 123456
+        msg : null
+        code : 1

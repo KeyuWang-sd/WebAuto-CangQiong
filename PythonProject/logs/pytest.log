@@ -1,0 +1,4 @@
+WARNING  2026-03-29 11:09:46 [selenium.webdriver.common.selenium_manager:151] : Exception managing chrome: error sending request for url (https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json)
+WARNING  2026-03-29 11:09:50 [selenium.webdriver.common.selenium_manager:151] : Exception managing chrome: error sending request for url (https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json)
+WARNING  2026-03-29 11:09:55 [selenium.webdriver.common.selenium_manager:151] : Exception managing chrome: error sending request for url (https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json)
+WARNING  2026-03-29 11:10:06 [selenium.webdriver.common.selenium_manager:151] : Exception managing chrome: error sending request for url (https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json)
