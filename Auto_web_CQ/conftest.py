@@ -1,53 +1,68 @@
-from selenium.webdriver.chrome.options import Options
-
-import allure
-import  pytest
-from selenium import webdriver
-
 import yaml
-
+import pytest
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.chrome.options import Options
+import allure  # 新增
 
 
 def get_base_url():
-    with open("data/login_data.yaml", 'r', encoding="utf-8") as f:
+    with open("data/login_data.yaml", 'r', encoding='utf-8') as f:
         data = yaml.safe_load(f)
     return data["base_url"][0]["localhost"]
 
 
 @pytest.fixture(scope='function')
 def driver():
-    url=get_base_url()
+    # --------------------------
+    # 绝杀代码：强制清空所有配置
+    # --------------------------
+    options = Options()
 
-    driver=webdriver.Chrome()
-    driver.get(url)
+    # 强制删除所有可能的 pageLoadStrategy
+    caps = options.to_capabilities()
+    if 'pageLoadStrategy' in caps:
+        del caps['pageLoadStrategy']
+    if 'pageloadstrategy' in caps:
+        del caps['pageloadstrategy']
 
+    # 完全干净启动
+    service = Service(
+        executable_path="chromedriver.exe",
+    )
+
+    try:
+        driver = webdriver.Chrome(
+            options=options,
+            desired_capabilities=caps
+        )
+    except:
+        driver = webdriver.Chrome(options=options)
+
+    driver.get(get_base_url())
     driver.implicitly_wait(10)
-
     yield driver
-
     driver.quit()
 
-# @pytest.fixture(scope='function')
-# def driver(request):
-#     url=get_base_url()
-#     driver=webdriver.Chrome()
-#     driver.get(url)
-#     request.node._driver=driver
-#     driver.implicitly_wait(10)
-#
-#     yield driver
-#
-#     driver.quit()
 
-# 在 conftest.py 的 fixture 里加上实现失败截图
-@pytest.hookimpl(hookwrapper=True)
+# ============================
+# 👇 👇 新增：失败自动截图到 Allure
+# ============================
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
+
+    # 只有用例执行失败才截图
     if report.when == "call" and report.failed:
-        # 截图代码
-        driver = item.funcargs["driver"]
-
-        allure.attach(driver.get_screenshot_as_png(), name="error_screenshot", attachment_type=allure.attachment_type.PNG)
-
-
+        try:
+            # 获取 driver
+            driver = item.funcargs["driver"]
+            # 截图并添加到 Allure
+            allure.attach(
+                driver.get_screenshot_as_png(),
+                name="失败截图",
+                attachment_type=allure.attachment_type.PNG
+            )
+        except:
+            print("截图失败")
