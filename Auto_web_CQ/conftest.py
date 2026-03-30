@@ -29,44 +29,41 @@ def driver():
     # 完全干净启动
     service = Service(
         executable_path="chromedriver.exe",
-        # 禁止自动管理（防止它乱加配置）
-        # 如果你本地有 chromedriver 就用这个，最干净
     )
 
     try:
         driver = webdriver.Chrome(
             options=options,
-            desired_capabilities=caps  # 用干净的配置
+            desired_capabilities=caps
         )
     except:
-        # 备用：最干净的启动方式
         driver = webdriver.Chrome(options=options)
 
     driver.get(get_base_url())
     driver.implicitly_wait(10)
     yield driver
     driver.quit()
-    try:
-        if hasattr(driver, 'get_screenshot_as_png'):
-            # 获取用例结果
-            status = pytest.current_test_case_call.excinfo
-            if status is not None:
-                # 截图
-                png = driver.get_screenshot_as_png()
-                allure.attach(png, name="失败截图", attachment_type=allure.attachment_type.PNG)
-    except:
-        pass
-
-    driver.quit()
-
-    @pytest.hookimpl(tryfirst=True, hookwrapper=True)
-    def pytest_runtest_makereport(item, call):
-        outcome = yield
-        rep = outcome.get_result()
-        if rep.when == "call":
-            item.excinfo = rep.longrepr
-            pytest.current_test_case_call = rep
 
 
+# ============================
+# 👇 👇 👇 核心：Allure 失败自动截图
+# ============================
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    # 获取用例结果
+    outcome = yield
+    report = outcome.get_result()
 
-
+    # 仅当用例执行失败时截图
+    if report.when == "call" and report.failed:
+        try:
+            # 获取 driver
+            driver = item.funcargs["driver"]
+            # 截图并添加到 Allure
+            allure.attach(
+                driver.get_screenshot_as_png(),
+                name="❌ 失败截图",
+                attachment_type=allure.attachment_type.PNG
+            )
+        except Exception as e:
+            print(f"截图失败: {e}")
