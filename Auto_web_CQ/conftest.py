@@ -35,6 +35,7 @@ def driver():
 #     yield driver
 #
 #     driver.quit()
+
 # 在 conftest.py 的 fixture 里加上实现失败截图
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
