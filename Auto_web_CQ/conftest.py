@@ -1,10 +1,12 @@
+from selenium.webdriver.chrome.options import Options
+
 import allure
 import  pytest
 from selenium import webdriver
 
 import yaml
 
-from test_case.test_login import ddt
+
 
 def get_base_url():
     with open("data/login_data.yaml", 'r', encoding="utf-8") as f:
@@ -15,6 +17,7 @@ def get_base_url():
 @pytest.fixture(scope='function')
 def driver():
     url=get_base_url()
+
     driver=webdriver.Chrome()
     driver.get(url)
 
