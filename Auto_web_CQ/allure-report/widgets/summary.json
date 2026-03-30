@@ -1,5 +1,1 @@
-<<<<<<< HEAD
-{"reportName":"Allure Report","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":4,"unknown":0,"total":4},"time":{"start":1774866951276,"stop":1774866976493,"duration":25217,"minDuration":396,"maxDuration":10425,"sumDuration":12237}}
-=======
-{"reportName":"Allure Report","testRuns":[],"statistic":{"failed":1,"broken":0,"skipped":0,"passed":4,"unknown":0,"total":5},"time":{"start":1774867802939,"stop":1774867833899,"duration":30960,"minDuration":423,"maxDuration":10304,"sumDuration":12276}}
->>>>>>> dive2
+{"reportName":"Allure Report","testRuns":[],"statistic":{"failed":1,"broken":0,"skipped":0,"passed":4,"unknown":0,"total":5},"time":{"start":1774869886146,"stop":1774869917606,"duration":31460,"minDuration":343,"maxDuration":10390,"sumDuration":12182}}

@@ -1,13 +1,6 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-<<<<<<< HEAD
-"","412","test_wky[data0]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","1004","test_wky[data2]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","10425","test_wky[data3]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","396","test_wky[data1]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-=======
-"","465","test_wky[data4]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","571","test_wky[data2]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","10304","test_wky[data3]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","513","test_wky[data0]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
-"","423","test_wky[data1]","test_case","2026-03-30","failed","2026-03-30","","test_login","",""
->>>>>>> dive2
+"","518","test_wky[data0]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
+"","10390","test_wky[data3]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
+"","450","test_wky[data1]","test_case","2026-03-30","failed","2026-03-30","","test_login","",""
+"","343","test_wky[data2]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""
+"","481","test_wky[data4]","test_case","2026-03-30","passed","2026-03-30","","test_login","",""

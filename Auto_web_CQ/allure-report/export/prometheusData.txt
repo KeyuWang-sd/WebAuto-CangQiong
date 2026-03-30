@@ -3,21 +3,12 @@ launch_status_broken 0
 launch_status_passed 4
 launch_status_skipped 0
 launch_status_unknown 0
-<<<<<<< HEAD
-launch_time_duration 25217
-launch_time_min_duration 396
-launch_time_max_duration 10425
-launch_time_sum_duration 12237
-launch_time_start 1774866951276
-launch_time_stop 1774866976493
-=======
-launch_time_duration 30960
-launch_time_min_duration 423
-launch_time_max_duration 10304
-launch_time_sum_duration 12276
-launch_time_start 1774867802939
-launch_time_stop 1774867833899
+launch_time_duration 31460
+launch_time_min_duration 343
+launch_time_max_duration 10390
+launch_time_sum_duration 12182
+launch_time_start 1774869886146
+launch_time_stop 1774869917606
 launch_problems_product_defects 1
->>>>>>> dive2
 launch_retries_retries 0
 launch_retries_run 5
